@@ -6,31 +6,54 @@ and example explanation also i wnt the verbal communication format
 
 
 **Javascript:**
-JavaScript is a programming language that is mainly used to make websites interactive and dynamic.
-
-Before understanding JavaScript, let me explain HTML and CSS.
-
-HTML is used to create the structure of a website, and CSS is used to design and style that structure.
-
-But HTML and CSS alone are not enough when we want to implement some functionality.
-
-For example, imagine we have a login page with a username field, password field, and login button.
-
-Using HTML, we can create all these elements, and using CSS, we can make them look attractive.
-
-But when a user clicks the login button, we need some logic to validate the username and password, display error messages, and perform actions based on the user's input.
-
-This is where JavaScript comes into the picture.
-
-JavaScript helps us handle user interactions, validate forms, perform calculations, call APIs, update website content dynamically, and many more things.
-
-So, simply saying, HTML provides the structure, CSS provides the design, and JavaScript provides the functionality of a website.
+JavaScript is a high-level programming language used to make web pages interactive and dynamic.
+HTML is used to create the structure of a webpage, CSS is used to design and style the webpage, and JavaScript is used to add functionality.
+But HTML and CSS alone are not enough when we want to implement certain functionalities.
+For example, when we click a button, display an alert message, validate a form, or show and hide content, we use JavaScript to perform these kinds of actions.
+We can include JavaScript in HTML in three ways: inline JavaScript, internal JavaScript, and external JavaScript.
+Inline JavaScript means we can write JavaScript code directly inside an HTML element using an event attribute.
+Internal JavaScript means we can write JavaScript code inside the script tag within the HTML document.
+External JavaScript means we can write JavaScript code in a separate file with a .js extension and link that file to our HTML document.
+We can place the script tag either inside the head section or at the end of the body section. Generally, we place it just before the closing body tag so that the HTML content gets loaded before the JavaScript code executes.
 
 **why we need js?**
 We need JavaScript because modern websites are not just used to display information. They also need to respond to user actions.
 For example, when we click a button, submit a form, add a product to a cart, or search for something, we need JavaScript to handle those interactions.
 JavaScript also helps us communicate with APIs, retrieve data from servers, validate user inputs, and update the user interface without reloading the entire page.
 That's why JavaScript plays an important role in modern web development.
+
+
+**Let var const:**
+
+In JavaScript, var, let, and const are used to declare variables.
+There are some differences between them based on scope, redeclaration, and reassignment.
+
+Var is function-scoped. We can redeclare and reassign the same variable.
+But sometimes, var can lead to unexpected results because we can accidentally declare the same variable again, and its value can be overwritten.
+
+For example:
+var name = "John"; var name = "David"; console.log(name); // David
+Here, first, we declare a variable called name and assign the value "John".
+Then, we declare the same variable again and assign a new value, which is "David".
+Now, when we print the variable, we get "David" as the output because the value has been updated.
+
+Let is block-scoped. We cannot declare the same variable again within the same scope, but we can change its value.
+If we try to declare the same variable again within the same scope, JavaScript will throw a SyntaxError.
+For example:
+let age = 25; age = 30; console.log(age); // 30
+Here, first, we declare a variable called age and assign the value 25.
+After that, we change its value from 25 to 30.
+Now, when we print the variable, we get 30 as the output because we have updated its value.
+
+Const is also block-scoped. Once we declare a variable using const, we cannot declare it again or change its assigned value. Also, we must assign a value at the time of declaration.
+For example:
+const country = "India"; console.log(country); // India
+Here, we declare a variable called country and assign the value "India".
+
+Now, when we print the variable, we get "India" as the output.
+But if we try to change its value or declare the same variable again within the same scope, JavaScript will throw an error.
+
+**Function:**
 
 **Promise:**
 
