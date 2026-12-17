@@ -15,9 +15,10 @@ JavaScript is mainly used for frontend development, but with the help of environ
 
 We can include JavaScript in HTML in three ways: inline JavaScript, internal JavaScript, and external JavaScript.
 Inline JavaScript means we can write JavaScript code directly inside an HTML element using an event attribute.
-Internal JavaScript means we can write JavaScript code inside the script tag within the HTML document.
+
+Internal JavaScript means we can write JavaScript code inside the script tag within the HTML document.We can place the script tag either inside the head section or at the end of the body section. Generally, we place it just before the closing body tag so that the HTML content gets loaded before the JavaScript code executes.
+
 External JavaScript means we can write JavaScript code in a separate file with a .js extension and link that file to our HTML document.
-We can place the script tag either inside the head section or at the end of the body section. Generally, we place it just before the closing body tag so that the HTML content gets loaded before the JavaScript code executes.
 
 **why we need js?**
 We need JavaScript because modern websites are not just used to display information. They also need to respond to user actions.
