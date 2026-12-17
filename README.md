@@ -10,6 +10,9 @@ JavaScript is a high-level programming language used to make web pages interacti
 HTML is used to create the structure of a webpage, CSS is used to design and style the webpage, and JavaScript is used to add functionality.
 But HTML and CSS alone are not enough when we want to implement certain functionalities.
 For example, when we click a button, display an alert message, validate a form, or show and hide content, we use JavaScript to perform these kinds of actions.
+
+JavaScript is mainly used for frontend development, but with the help of environments like Node.js, we can also use it for backend development. It is also widely used with frameworks and libraries like React, Angular, and Vue.
+
 We can include JavaScript in HTML in three ways: inline JavaScript, internal JavaScript, and external JavaScript.
 Inline JavaScript means we can write JavaScript code directly inside an HTML element using an event attribute.
 Internal JavaScript means we can write JavaScript code inside the script tag within the HTML document.
