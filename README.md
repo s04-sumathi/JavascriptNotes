@@ -95,8 +95,7 @@ myPromise.then((result) => {
     });
 
 
-
-    In JavaScript, we have three ways to declare variables: var, let, and const.
+In JavaScript, we have three ways to declare variables: var, let, and const.
 
 All three are used to store data, but they have some differences.
 
@@ -109,3 +108,11 @@ Finally, const is also block-scoped. We cannot redeclare or reassign a const var
 Another important difference is hoisting. All three declarations are hoisted, but var is initialized with undefined, whereas let and const remain in the Temporal Dead Zone until their declarations are executed.
 
 So, in modern JavaScript, we generally use const by default. If we need to change the value, we use let. We usually avoid var in new JavaScript code.
+
+**hoisting:**
+
+Hoisting is a JavaScript mechanism in which variable and function declarations are processed before the code execution. In simple words, JavaScript prepares the declarations before executing the code line by line.
+
+Because of hoisting, we can access certain variables and functions before their actual declaration in the code. However, the behavior is different for var, let, const, and function declarations.
+
+For example, when we declare a variable using var, JavaScript hoists the declaration and initializes it with undefined. But when we use let and const, their declarations are also hoisted, but they remain in the Temporal Dead Zone until initialization. That's why accessing them before initialization throws a ReferenceError.
