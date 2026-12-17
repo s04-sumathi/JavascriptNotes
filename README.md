@@ -116,3 +116,101 @@ Hoisting is a JavaScript mechanism in which variable and function declarations a
 Because of hoisting, we can access certain variables and functions before their actual declaration in the code. However, the behavior is different for var, let, const, and function declarations.
 
 For example, when we declare a variable using var, JavaScript hoists the declaration and initializes it with undefined. But when we use let and const, their declarations are also hoisted, but they remain in the Temporal Dead Zone until initialization. That's why accessing them before initialization throws a ReferenceError.
+
+**TDZ(Temporal Dead Zone):**
+A Temporal Dead Zone (TDZ) error is a ReferenceError that occurs when you try to access a variable declared with let, const, or class before its declaration line is executed.
+
+Example:
+console.log(count); // ReferenceError: Cannot access 'count' before initialization
+let count = 5;
+
+Promise:
+In JavaScript, a Promise is an object that represents the eventual completion or failure of an asynchronous operation. We mainly use Promises to handle asynchronous operations like API calls, fetching data from a server, reading files, and performing other tasks that may take some time. A Promise has three states: pending, fulfilled, and rejected. Based on the result of the asynchronous operation, the Promise will either be fulfilled or rejected.
+
+Promise states
+A Promise has three states. The first state is Pending, which means the asynchronous operation has not completed yet. At this stage, the Promise is still waiting for the result. The second state is Fulfilled, which means the asynchronous operation has completed successfully, and we get the result through resolve(). The third state is Rejected, which means the asynchronous operation has failed, and we get the error through reject(). Once a Promise is either fulfilled or rejected, its state cannot change again.
+
+For Example:
+const myPromise = new Promise((resolve, reject) => {
+    let isAvailable = true;
+
+    if (isAvailable) {
+        resolve("Product is available");
+    } else {
+        reject("Product is not available");
+    }
+});
+
+console.log(myPromise);
+
+myPromise
+    .then((result) => {
+        console.log("Success:", result);
+    })
+    .catch((error) => {
+        console.log("Error:", error);
+    })
+    .finally(() => {
+        console.log("Promise completed");
+    });
+
+Here, first, I'm creating a Promise using the Promise constructor. The Promise constructor takes a callback function with two parameters, resolve and reject. Then, I'm declaring a variable called isAvailable and assigning the value true. After that, I'm checking the condition. Since the condition is true, the resolve() method gets executed, and the Promise moves from the pending state to the fulfilled state.
+
+Next, I'm using the .then() method to receive the successful result. Inside the then callback, I'm printing the success message along with the resolved value. If the Promise gets rejected, the .catch() method will execute and display the error message. Finally, I'm using the .finally() method, which executes whether the Promise is fulfilled or rejected. So, this is how we handle successful and failed asynchronous operations using Promises.
+
+
+
+**Async & await:**
+
+const value = new Promise((resolve,reject)=>{
+    let isAvail = true;
+    if(isAvail){
+        resolve('available...')
+    }else{
+        reject('not avail...')
+    }
+})
+
+async function check() {
+    try{
+        const val1= await value;
+        console.log('success',val1)
+    }
+    catch(err){
+        console.log('error',err)
+    }
+}
+check()
+
+
+**promise.all**
+
+The Promise.all() method is used when we want to execute multiple Promises and wait for all of them to fulfill.If any one of the Promises gets rejected, the returned the reject Promise as result.
+
+const p1 = Promise.resolve("User data");
+const p2 = Promise.resolve("Product data");
+const p3 = Promise.resolve("Order data");
+
+Promise.all([p1, p2, p3])
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+**promise.race**
+The Promise.race() method returns the result of the first Promise that settles, whether it is fulfilled or rejected.
+
+const p1 = new Promise((resolve) => {
+    setTimeout(() => resolve("First API"), 2000);
+});
+
+const p2 = new Promise((resolve) => {
+    setTimeout(() => resolve("Second API"), 1000);
+});
+
+Promise.race([p1, p2])
+    .then((result) => {
+        console.log(result);
+    });
