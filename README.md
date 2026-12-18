@@ -158,31 +158,6 @@ Here, first, I'm creating a Promise using the Promise constructor. The Promise c
 
 Next, I'm using the .then() method to receive the successful result. Inside the then callback, I'm printing the success message along with the resolved value. If the Promise gets rejected, the .catch() method will execute and display the error message. Finally, I'm using the .finally() method, which executes whether the Promise is fulfilled or rejected. So, this is how we handle successful and failed asynchronous operations using Promises.
 
-
-
-**Async & await:**
-
-const value = new Promise((resolve,reject)=>{
-    let isAvail = true;
-    if(isAvail){
-        resolve('available...')
-    }else{
-        reject('not avail...')
-    }
-})
-
-async function check() {
-    try{
-        const val1= await value;
-        console.log('success',val1)
-    }
-    catch(err){
-        console.log('error',err)
-    }
-}
-check()
-
-
 **promise.all**
 
 The Promise.all() method is used when we want to execute multiple Promises and wait for all of them to fulfill.If any one of the Promises gets rejected, the returned the reject Promise as result.
@@ -214,3 +189,108 @@ Promise.race([p1, p2])
     .then((result) => {
         console.log(result);
     });
+
+**Callback:**
+A callback function is a function that is passed as an argument to another function and callback function is executed after the another function has finished executing.
+
+**For Example:**
+
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function sayWelcome() {
+    console.log("Welcome to JavaScript!");
+}
+
+greet("John", sayWelcome);
+
+output:
+Hello John
+Welcome to JavaScript!
+
+
+**Callback Hell:**
+Callback Hell is a situation in JavaScript where multiple callback functions are nested inside one another, making the code difficult to read, understand, and maintain.
+It is also called the Pyramid of Doom because the code looks like a pyramid shape.
+
+For Example:
+
+function getUser(callback) {
+    setTimeout(() => {
+        console.log("User details received");
+        callback();
+    }, 1000);
+}
+
+function getOrders(callback) {
+    setTimeout(() => {
+        console.log("Orders received");
+
+        callback();
+    }, 1000);
+}
+
+function getPayment(callback) {
+    setTimeout(() => {
+        console.log("Payment completed");
+
+        callback();
+    }, 1000);
+}
+
+getUser(() => {
+    getOrders(() => {
+        getPayment(() => {
+            console.log("Process completed");
+        });
+    });
+});
+
+**Async & await:**
+
+Async and Await are JavaScript keywords used to handle asynchronous operations easily.
+They help us write asynchronous code in a simple and readable way, just like synchronous code.
+async: Makes a function return a Promise.
+await: Waits for a Promise to complete before moving to the next line inside an async function.
+In simple words, async is used to declare an asynchronous function, and await is used to wait for the result of a Promise.
+
+const value = new Promise((resolve,reject)=>{
+    let isAvail = true;
+    if(isAvail){
+        resolve('available...')
+    }else{
+        reject('not avail...')
+    }
+})
+
+async function check() {
+    try{
+        const val1= await value;
+        console.log('success',val1)
+    }
+    catch(err){
+        console.log('error',err)
+    }
+}
+check()
+
+**Closure:**
+In JavaScript, a closure is a function that remembers the variables from its outer function or outer scope, and we can access those variables from the inner function even after the outer function has finished executing.
+
+For Example:
+function outerFunction() {
+   let count = 0;
+   function innerFunction() {
+        count++;
+        console.log(count);
+    }
+    return innerFunction;
+}
+
+let result = outerFunction();
+
+result();
+result();
+result();
