@@ -227,15 +227,13 @@ function getUser(callback) {
 function getOrders(callback) {
     setTimeout(() => {
         console.log("Orders received");
-
-        callback();
+         callback();
     }, 1000);
 }
 
 function getPayment(callback) {
     setTimeout(() => {
         console.log("Payment completed");
-
         callback();
     }, 1000);
 }
@@ -351,3 +349,16 @@ We prefer Async/Await because it makes asynchronous code more readable and easie
 But using Async/Await, we can write asynchronous code like normal synchronous code with the help of async and await keywords.
 We can also handle errors easily using try and catch blocks.
 So, the main reason we prefer Async/Await is better readability, easier error handling, and maintainability.
+
+
+**Currying **
+Currying is a technique in JavaScript where we pass arguments one by one instead of passing all arguments at once. It uses a sequence of nested functions,  Each function returns another function until all the required arguments are received. 
+
+For Example:
+function add(a) {
+  return function(b) {
+    return function(c) {
+      return a + b + c;
+    };
+  };
+}
