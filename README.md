@@ -294,3 +294,60 @@ let result = outerFunction();
 result();
 result();
 result();
+
+**Difference between promise and async/await:**
+
+A Promise is an object in JavaScript that represents the eventual completion or failure of an asynchronous operation.
+A Promise has three states:
+
+Pending: The operation is still running.
+Fulfilled: The operation completed successfully.
+Rejected: The operation failed.
+
+**For Example:**
+let myPromise = new Promise((resolve, reject) => {
+   let success = true;
+   if (success) {
+       resolve("Data received successfully!");
+   } else {
+       reject("Something went wrong!");
+   }
+});
+
+myPromise.then((result) => {
+        console.log(result);
+    }).catch((error) => {
+        console.log(error);
+    });
+
+**Async/Await**
+ 
+Async/Await is a modern JavaScript feature used to handle Promises in a simpler and more readable way.
+async is used before a function to make it return a Promise.
+await is used inside an async function to wait for a Promise to settle and return its fulfilled value or throw its rejection.
+
+For Example:
+function getUser() {
+    return new Promise((resolve) => {
+        resolve("John");
+    });
+}
+
+async function displayUser() {
+    try {
+        let name = await getUser();
+        console.log(name);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+displayUser();
+
+We use Async/Await because it makes asynchronous code easier to write, read, understand, and maintain.
+instead of writing multiple then() methods, I can write the code step by step, which makes it easier to understand.
+
+We prefer Async/Await because it makes asynchronous code more readable and easier to maintain.
+But using Async/Await, we can write asynchronous code like normal synchronous code with the help of async and await keywords.
+We can also handle errors easily using try and catch blocks.
+So, the main reason we prefer Async/Await is better readability, easier error handling, and maintainability.
