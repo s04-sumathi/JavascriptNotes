@@ -57,8 +57,6 @@ Here, we declare a variable called country and assign the value "India".
 Now, when we print the variable, we get "India" as the output.
 But if we try to change its value or declare the same variable again within the same scope, JavaScript will throw an error.
 
-**Function:**
-
 **Promise:**
 
 A Promise in JavaScript is an object that represents the eventual completion or failure of an asynchronous operation.
