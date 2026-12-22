@@ -362,3 +362,71 @@ function add(a) {
     };
   };
 }
+
+**Coercion**
+Type coercion in JavaScript means converting one data type into another data type. JavaScript is a dynamically typed language, so sometimes it automatically converts a value from one type to another when performing operations. This is called implicit type coercion.
+
+We can also manually convert one data type into another using methods like Number(), String(), and Boolean(). This is called explicit type conversion or type casting.
+
+For example, when we add a number and a string using the plus operator, JavaScript converts the number into a string and combines both values. But when we use the minus operator, JavaScript generally converts the string into a number and performs subtraction.
+
+For Example:
+let a = 10;
+let b = "20";
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+
+
+Array:
+In JavaScript, an array is the collection of Heterogeneous elements we can store the values of different data types or used to store multiple values inside a single variable.
+Array elements are ordered based on their index. The first element is at index 0, the second at index 1, and so on.
+JavaScript provides several built-in array methods to perform operations like adding elements, removing elements, searching, filtering, sorting, and transforming data.
+
+Some commonly used array methods are push(), pop(), shift(), unshift(), map(), filter(), reduce(), forEach(), find(), includes(), slice(), and splice().
+**push()**
+Definition: The push() method is used to add one or more elements at the end of an array. It modifies the original array.
+
+Ex:
+let fruits = ["Apple", "Mango"];
+fruits.push("Orange");
+console.log(fruits);
+
+In this example, first, I created an array called fruits containing Apple and Mango. Then, I'm using the push() method to add Orange at the end of the array. Finally, when I print the array, it displays Apple, Mango, and Orange. The push() method modifies the original array and returns the new length of the array.
+
+**pop()**
+Definition: The pop() method removes the last element from an array. It modifies the original array and returns the removed element.
+
+Ex:
+let fruits = ['apple','orange','mango'];
+
+let result = fruits.pop();
+console.log(result);
+console.log(fruits);
+
+In this example, I created an array containing three fruits. Then, I'm using the pop() method to remove the last element from the array. The removed element is Orange, so it gets stored in the result variable. Finally, when I print result, it displays Orange, and when I print the original array, it contains only Apple and Mango.
+
+**shift()**
+Definition: The shift() method removes the first element from an array and returns the removed element.
+
+Ex:
+let numbers = [10, 20, 30, 40];
+let result = numbers.shift();
+console.log(result);
+console.log(numbers);
+
+In this example, I created an array containing four numbers. Then, I'm using the shift() method to remove the first element, which is 10. The removed value gets stored in the result variable. So, the output of result is 10, and the remaining array contains 20, 30, and 40.
+
+**unshift()**
+Definition: The unshift() method adds one or more elements at the beginning of an array.
+
+Ex:
+let numbers = [20, 30, 40];
+numbers.unshift(10);
+console.log(numbers);
+
+In this example, I created an array containing 20, 30, and 40. Then, I'm using the unshift() method to add 10 at the beginning of the array. Finally, the output displays 10, 20, 30, and 40.
+map:
+Definition: The map() method is used to iterate over an array and create a new array by applying a function to each element. It does not modify the original array when used normally.
