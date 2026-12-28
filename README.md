@@ -26,6 +26,34 @@ For example, when we click a button, submit a form, add a product to a cart, or 
 JavaScript also helps us communicate with APIs, retrieve data from servers, validate user inputs, and update the user interface without reloading the entire page.
 That's why JavaScript plays an important role in modern web development.
 
+**primitive & Non primitive:**
+In JavaScript, data types are mainly divided into two categories: primitive and non-primitive data types.
+Primitive data types are the basic data types that store a single value. They are immutable, which means we cannot change the original value. Examples are String, Number, Boolean, Undefined, Null, BigInt, and Symbol.
+
+Ex:
+let a = 10;
+let b = a;
+
+b = 20;
+
+console.log(a); // 10
+console.log(b); // 20
+
+Non-primitive data types are used to store complex data or collections of values. They are mutable, which means we can modify their contents. Examples are Objects, Arrays, and Functions.
+
+The main difference is that primitive values are copied by value, whereas non-primitive variables copy the reference to the same object."
+
+Ex:
+let obj1 = {
+    name: "John"
+};
+
+let obj2 = obj1;
+
+obj2.name = "Peter";
+
+console.log(obj1.name); // Peter
+console.log(obj2.name); // Peter
 
 **Let var const:**
 
