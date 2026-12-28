@@ -456,3 +456,22 @@ console.log(numbers);
 In this example, I created an array containing 20, 30, and 40. Then, I'm using the unshift() method to add 10 at the beginning of the array. Finally, the output displays 10, 20, 30, and 40.
 map:
 Definition: The map() method is used to iterate over an array and create a new array by applying a function to each element. It does not modify the original array when used normally.
+
+
+**Set:**
+"Set is a built-in JavaScript object used to store unique values. It does not allow duplicate values. It can store both primitive and non-primitive values. We can use methods like add, delete, has and clear to perform operations on a Set."
+
+**WeakSet**
+
+WeakSet is also a built-in JavaScript object, but it stores only objects as weak references. Unlike Set, it does not prevent objects from being garbage collected when they are no longer strongly referenced. It does not support iteration or the size property. We can use add, delete and has methods."
+
+**difference between Set and WeakSet**
+
+The main difference is that Set can store both primitive and non-primitive values, whereas WeakSet can store only objects. Set is iterable, but WeakSet is not iterable. Also, WeakSet uses weak references, which allow garbage collection of otherwise unreachable objects.
+
+**garbage collection**
+In JavaScript, garbage collection is an automatic memory management process. It identifies objects that are no longer reachable and removes them from memory.
+For example, WeakSet stores objects using weak references. So, even if an object is added to a WeakSet, it does not keep that object alive.
+If there are no other strong references to that object, JavaScript can automatically remove it from memory through garbage collection.
+This is the main advantage of WeakSet because it helps avoid keeping unnecessary objects in memory.
+
