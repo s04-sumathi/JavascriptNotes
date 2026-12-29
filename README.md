@@ -15,10 +15,12 @@ JavaScript is mainly used for frontend development, but with the help of environ
 
 We can include JavaScript in HTML in three ways: inline JavaScript, internal JavaScript, and external JavaScript.
 Inline JavaScript means we can write JavaScript code directly inside an HTML element using an event attribute.
+For example, if I create a button and write an onclick event directly inside that button, when the user clicks it, the JavaScript code will execute.
 
 Internal JavaScript means we can write JavaScript code inside the script tag within the HTML document.We can place the script tag either inside the head section or at the end of the body section. Generally, we place it just before the closing body tag so that the HTML content gets loaded before the JavaScript code executes.
 
 External JavaScript means we can write JavaScript code in a separate file with a .js extension and link that file to our HTML document.
+we can place the script tag in both the head and body sections. If we place it inside the head, we can use the defer attribute to execute JavaScript after HTML parsing is completed. Alternatively, we can place the script tag at the end of the body so that HTML elements are loaded before JavaScript execution. Both methods are valid.Sometimes, if JavaScript tries to access an HTML element that has not been created yet, it may return null and cause an error.
 
 **why we need js?**
 We need JavaScript because modern websites are not just used to display information. They also need to respond to user actions.
@@ -40,8 +42,7 @@ console.log(a); // 10
 console.log(b); // 20
 
 Non-primitive data types are used to store complex data or collections of values. They are mutable, which means we can modify their contents. Examples are Objects, Arrays, and Functions.
-
-The main difference is that primitive values are copied by value, whereas non-primitive variables copy the reference to the same object."
+The main difference is that primitive values are copied by value, whereas non-primitive variables copy the reference to the same object.
 
 Ex:
 let obj1 = {
@@ -49,9 +50,7 @@ let obj1 = {
 };
 
 let obj2 = obj1;
-
 obj2.name = "Peter";
-
 console.log(obj1.name); // Peter
 console.log(obj2.name); // Peter
 
@@ -151,15 +150,18 @@ console.log(count); // ReferenceError: Cannot access 'count' before initializati
 let count = 5;
 
 Promise:
-In JavaScript, a Promise is an object that represents the eventual completion or failure of an asynchronous operation. We mainly use Promises to handle asynchronous operations like API calls, fetching data from a server, reading files, and performing other tasks that may take some time. A Promise has three states: pending, fulfilled, and rejected. Based on the result of the asynchronous operation, the Promise will either be fulfilled or rejected.
+In JavaScript, a Promise is an object that represents the eventual completion or failure of an asynchronous operation. We mainly use Promises to handle asynchronous operations without blocking the execution of the remaining code. like API calls, fetching data from a server, reading files, and performing other tasks that may take some time. 
+A Promise has three states: pending, fulfilled, and rejected. Based on the result of the asynchronous operation, the Promise will either be fulfilled or rejected.
 
 Promise states
-A Promise has three states. The first state is Pending, which means the asynchronous operation has not completed yet. At this stage, the Promise is still waiting for the result. The second state is Fulfilled, which means the asynchronous operation has completed successfully, and we get the result through resolve(). The third state is Rejected, which means the asynchronous operation has failed, and we get the error through reject(). Once a Promise is either fulfilled or rejected, its state cannot change again.
+A Promise has three states. 
+The first state is Pending(initial state), which means the asynchronous operation has not completed yet. At this stage, the Promise is still waiting for the result. 
+The second state is Fulfilled, which means the asynchronous operation has completed successfully, and we get the result through resolve(). 
+The third state is Rejected, which means the asynchronous operation has failed, and we get the error through reject(). Once a Promise is either fulfilled or rejected, its state cannot change again.
 
 For Example:
 const myPromise = new Promise((resolve, reject) => {
     let isAvailable = true;
-
     if (isAvailable) {
         resolve("Product is available");
     } else {
@@ -215,6 +217,12 @@ Promise.race([p1, p2])
     .then((result) => {
         console.log(result);
     });
+
+**why we need promise**
+
+We use Promises in JavaScript to handle asynchronous operations like API calls, fetching data from a server, timers, and database operations.
+Before Promises, developers commonly used callbacks to handle asynchronous operations. When multiple asynchronous operations were nested inside one another, it could lead to callback hell, making the code difficult to read, maintain, and debug.
+Promises solve this problem by providing a cleaner way to handle asynchronous operations using then(), catch(), and finally().
 
 **Callback:**
 A callback function is a function that is passed as an argument to another function and callback function is executed after the another function has finished executing.
@@ -276,8 +284,8 @@ getUser(() => {
 
 Async and Await are JavaScript keywords used to handle asynchronous operations easily.
 They help us write asynchronous code in a simple and readable way, just like synchronous code.
-async: Makes a function return a Promise.
-await: Waits for a Promise to complete before moving to the next line inside an async function.
+Async: async is used before a function and Makes a function return a Promise.
+await: await is used inside an async function to Waits for a Promise to complete before moving to the next line inside an async function.
 In simple words, async is used to declare an asynchronous function, and await is used to wait for the result of a Promise.
 
 const value = new Promise((resolve,reject)=>{
@@ -299,6 +307,11 @@ async function check() {
     }
 }
 check()
+
+**why we go for that async/await:**
+
+Initially, we can handle asynchronous operations using callbacks and Promises. But sometimes, the code becomes difficult to read and maintain.
+To overcome this problem, we use async/await because it makes the code cleaner, simpler, and easier to understand.
 
 **Closure:**
 In JavaScript, a closure is a function that remembers the variables from its outer function or outer scope, and we can access those variables from the inner function even after the outer function has finished executing.
@@ -347,6 +360,7 @@ myPromise.then((result) => {
 **Async/Await**
  
 Async/Await is a modern JavaScript feature used to handle Promises in a simpler and more readable way.
+It allows us to write asynchronous code that looks and behaves like synchronous code.
 async is used before a function to make it return a Promise.
 await is used inside an async function to wait for a Promise to settle and return its fulfilled value or throw its rejection.
 
@@ -378,7 +392,7 @@ So, the main reason we prefer Async/Await is better readability, easier error ha
 
 
 **Currying **
-Currying is a technique in JavaScript where we pass arguments one by one instead of passing all arguments at once. It uses a sequence of nested functions,  Each function returns another function until all the required arguments are received. 
+Currying is a technique in JavaScript where we pass arguments one by one instead of passing all arguments at once. It uses a sequence of nested functions, Each function returns another function until all the required arguments are received. 
 
 For Example:
 function add(a) {
@@ -474,4 +488,64 @@ In JavaScript, garbage collection is an automatic memory management process. It 
 For example, WeakSet stores objects using weak references. So, even if an object is added to a WeakSet, it does not keep that object alive.
 If there are no other strong references to that object, JavaScript can automatically remove it from memory through garbage collection.
 This is the main advantage of WeakSet because it helps avoid keeping unnecessary objects in memory.
+
+**Shallow Copy:**
+Shallow copy means creating a new object and copying the properties of the original object into it.
+But if the object contains nested objects or arrays, only their references are copied, not the actual nested values.
+So, if we modify a nested object in the copied object, it will also affect the original object.
+
+**For Ex:**
+const original = {
+    name: "John",
+    address: {
+        city: "Chennai"
+    }
+};
+
+const copy = { ...original };
+
+copy.name = "David";
+copy.address.city = "Madurai";
+
+console.log(original);
+console.log(copy);
+
+**Deep Copy:**
+Deep copy means creating a completely independent copy of an object, including all its nested objects and arrays.
+If we modify any property in the copied object, it will not affect the original object.
+structuredClone() to create a deep copy of the original object.
+
+**For Ex:**
+const original = {
+    name: "John",
+    address: {
+        city: "Chennai"
+    }
+};
+
+const copy = structuredClone(original);
+
+copy.name = "David";
+copy.address.city = "Madurai";
+
+console.log(original);
+console.log(copy);
+
+**Truthy values** are values that are considered true when evaluated in a Boolean context. In JavaScript, when we use these values inside an if condition, the condition will execute.
+Non-zero numbers: 42, -1, 3.14
+Non-empty strings: "hello", "0", " "
+Objects and arrays: {}, []
+Functions: function() {}
+Dates: new Date()
+Symbols: Symbol()
+BigInt values other than 0n: 10n
+
+Falsy values are values that are considered false when evaluated in a Boolean context. When we use these values inside an if condition, the condition will not execute the if block.
+false
+0 (and -0)
+0n (BigInt zero)
+"" (empty string)
+null
+undefined
+NaN
 
