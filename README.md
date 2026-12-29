@@ -530,6 +530,13 @@ copy.address.city = "Madurai";
 console.log(original);
 console.log(copy);
 
+Shallow copy and deep copy are two ways of copying objects in JavaScript.
+In shallow copy, a new object is created, but nested objects share the same memory reference with the original object. So, changes in nested properties will affect the original object.
+For example, we can use the spread operator or Object.assign() to create a shallow copy.
+Whereas in deep copy, a completely independent copy is created, including nested objects and arrays. So, changes in the copied object will not affect the original object.
+For example, we can use structuredClone() to create a deep copy.
+So, the main difference is that shallow copy shares nested references, whereas deep copy creates independent nested copies.
+
 **Truthy values** are values that are considered true when evaluated in a Boolean context. In JavaScript, when we use these values inside an if condition, the condition will execute.
 Non-zero numbers: 42, -1, 3.14
 Non-empty strings: "hello", "0", " "
@@ -602,3 +609,39 @@ Both Object.freeze() and Object.seal() are built-in JavaScript methods used to r
 Object.freeze() completely prevents adding new properties, deleting existing properties, and modifying existing property values.
 Whereas Object.seal() prevents adding and deleting properties, but it allows us to modify existing property values.
 One more important point is that both methods perform shallow operations, not deep operations.
+
+**Call by value:**
+Call by Value means passing a copy of a value to a function. When we modify the parameter inside the function, it will not affect the original variable.
+
+**For Ex:**
+let a = 10;
+
+function updateValue(x) {
+    x = 20;
+}
+
+updateValue(a);
+console.log(a);
+
+**Call by reference:**
+Call by Reference means accessing an object through a reference. When we modify the object's properties inside a function, those changes will affect the original object because both variables refer to the same object.
+
+**For Example:**
+
+let user = {
+    name: "John",
+    age: 25
+};
+
+function updateUser(obj) {
+    obj.name = "David";
+}
+
+updateUser(user);
+
+Here, I have created a user object with name and age properties.
+When I pass the user object to the updateUser function, the parameter obj gets a copy of the reference to the same object.
+
+When I modify the name property using obj, the original user object is also affected because both references point to the same object.
+
+console.log(user);
