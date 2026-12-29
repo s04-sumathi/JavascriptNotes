@@ -313,25 +313,6 @@ check()
 Initially, we can handle asynchronous operations using callbacks and Promises. But sometimes, the code becomes difficult to read and maintain.
 To overcome this problem, we use async/await because it makes the code cleaner, simpler, and easier to understand.
 
-**Closure:**
-In JavaScript, a closure is a function that remembers the variables from its outer function or outer scope, and we can access those variables from the inner function even after the outer function has finished executing.
-
-For Example:
-function outerFunction() {
-   let count = 0;
-   function innerFunction() {
-        count++;
-        console.log(count);
-    }
-    return innerFunction;
-}
-
-let result = outerFunction();
-
-result();
-result();
-result();
-
 **Difference between promise and async/await:**
 
 A Promise is an object in JavaScript that represents the eventual completion or failure of an asynchronous operation.
@@ -391,7 +372,7 @@ We can also handle errors easily using try and catch blocks.
 So, the main reason we prefer Async/Await is better readability, easier error handling, and maintainability.
 
 
-**Currying **
+**Currying**
 Currying is a technique in JavaScript where we pass arguments one by one instead of passing all arguments at once. It uses a sequence of nested functions, Each function returns another function until all the required arguments are received. 
 
 For Example:
@@ -402,6 +383,25 @@ function add(a) {
     };
   };
 }
+
+**Closure:**
+In JavaScript, a closure is a function that remembers the variables from its outer function or outer scope, and we can access those variables from the inner function even after the outer function has finished executing.
+
+For Example:
+function outerFunction() {
+   let count = 0;
+   function innerFunction() {
+        count++;
+        console.log(count);
+    }
+    return innerFunction;
+}
+
+let result = outerFunction();
+
+result();
+result();
+result();
 
 **Coercion**
 Type coercion in JavaScript means converting one data type into another data type. JavaScript is a dynamically typed language, so sometimes it automatically converts a value from one type to another when performing operations. This is called implicit type coercion.
@@ -468,7 +468,7 @@ numbers.unshift(10);
 console.log(numbers);
 
 In this example, I created an array containing 20, 30, and 40. Then, I'm using the unshift() method to add 10 at the beginning of the array. Finally, the output displays 10, 20, 30, and 40.
-map:
+**map:**
 Definition: The map() method is used to iterate over an array and create a new array by applying a function to each element. It does not modify the original array when used normally.
 
 
@@ -476,7 +476,6 @@ Definition: The map() method is used to iterate over an array and create a new a
 "Set is a built-in JavaScript object used to store unique values. It does not allow duplicate values. It can store both primitive and non-primitive values. We can use methods like add, delete, has and clear to perform operations on a Set."
 
 **WeakSet**
-
 WeakSet is also a built-in JavaScript object, but it stores only objects as weak references. Unlike Set, it does not prevent objects from being garbage collected when they are no longer strongly referenced. It does not support iteration or the size property. We can use add, delete and has methods."
 
 **difference between Set and WeakSet**
@@ -549,3 +548,57 @@ null
 undefined
 NaN
 
+**Object.freeze():**
+Object.freeze() is a built-in JavaScript method used to make an object immutable at the top level. Once an object is frozen, we cannot add new properties, delete existing properties, or modify existing property values.
+
+For Ex:
+const user = {
+    name: "John",
+    age: 25
+};
+
+Object.freeze(user);
+
+// Trying to modify
+user.name = "David";
+
+// Trying to add
+user.email = "john@gmail.com";
+
+// Trying to delete
+delete user.age;
+
+console.log(user);
+
+Here, I have created a user object with two properties. I used Object.freeze() to freeze the object.
+After freezing, I tried to modify an existing property, add a new property, and delete an existing property.
+But none of these operations change the object because Object.freeze() prevents adding, deleting, and modifying properties.
+
+**Object.seal():**
+Object.seal() is a built-in JavaScript method used to prevent adding new properties and deleting existing properties from an object. However, we can still modify the values of existing properties.
+For Ex:
+const user = {
+    name: "John",
+    age: 25
+};
+
+Object.seal(user);
+
+// Modify existing property
+user.name = "David";
+
+// Try to add new property
+user.email = "john@gmail.com";
+
+// Try to delete existing property
+delete user.age;
+console.log(user);
+
+Here, I have created a user object and applied Object.seal().
+After sealing the object, I can modify existing property values. But I cannot add new properties or delete existing properties.
+So, Object.seal() allows modification but prevents adding and deleting properties.
+
+Both Object.freeze() and Object.seal() are built-in JavaScript methods used to restrict modifications to an object.
+Object.freeze() completely prevents adding new properties, deleting existing properties, and modifying existing property values.
+Whereas Object.seal() prevents adding and deleting properties, but it allows us to modify existing property values.
+One more important point is that both methods perform shallow operations, not deep operations.
