@@ -645,3 +645,6 @@ When I pass the user object to the updateUser function, the parameter obj gets a
 When I modify the name property using obj, the original user object is also affected because both references point to the same object.
 
 console.log(user);
+
+**Rest**
+Rest is used when defining functions or destructuring data to gather "the rest" of the items into a single variable. It must always be the last element in a parameter list or destructuring pattern.
