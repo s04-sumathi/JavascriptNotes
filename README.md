@@ -537,6 +537,46 @@ Whereas in deep copy, a completely independent copy is created, including nested
 For example, we can use structuredClone() to create a deep copy.
 So, the main difference is that shallow copy shares nested references, whereas deep copy creates independent nested copies.
 
+**Shallow copy** means creating a new object by copying the properties of an existing object. However, if the object contains nested objects, only their references are copied, not the actual nested objects. So, changes to nested objects in the copied object will also affect the original object.
+
+**For Ex:**
+const user1 = {
+    name: "John",
+    address: {
+        city: "Chennai"
+    }
+};
+
+const user2 = { ...user1 };
+
+user2.name = "David";
+user2.address.city = "Madurai";
+
+console.log(user1.name);
+console.log(user1.address.city);
+
+**Deep Copy:**
+
+Deep copy means creating a completely independent copy of an existing object, including all its nested objects. In this case, changes made to the copied object will not affect the original object.
+
+const user1 = {
+    name: "John",
+    address: {
+        city: "Chennai"
+    }
+};
+
+const user2 = structuredClone(user1);
+
+user2.name = "David";
+user2.address.city = "Madurai";
+
+console.log(user1.name);
+console.log(user1.address.city);
+
+console.log(user2.name);
+console.log(user2.address.city);
+
 **Truthy values** are values that are considered true when evaluated in a Boolean context. In JavaScript, when we use these values inside an if condition, the condition will execute.
 Non-zero numbers: 42, -1, 3.14
 Non-empty strings: "hello", "0", " "
